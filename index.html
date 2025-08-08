@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maju Jaya - UMKM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Maju Jaya - UMKM</h2>
+      <button onclick="toggleDarkMode()">🌓</button>
+    </div>
+
+    <div class="tabs">
+      <button onclick="showTab('transaksi')">Transaksi</button>
+      <button onclick="showTab('produk')">Produk & Stok</button>
+      <button onclick="showTab('nota')">Nota Penjualan</button>
+      <button onclick="showTab('laporan')">Laporan</button>
+      <button onclick="showTab('pengaturan')">Pengaturan</button>
+    </div>
+
+    <div id="transaksi" class="tab-content">
+      <h3>Tambah Transaksi</h3>
+      <select id="jenis">
+        <option value="pemasukan">Pemasukan</option>
+        <option value="pengeluaran">Pengeluaran</option>
+      </select>
+      <input type="text" id="keterangan" placeholder="Keterangan"/>
+      <input type="number" id="jumlah" placeholder="Jumlah (Rp)"/>
+      <input type="date" id="tanggal"/>
+      <button onclick="tambahTransaksi()">Simpan</button>
+
+      <div id="ringkasan"></div>
+      <canvas id="grafikKeuangan" height="200"></canvas>
+    </div>
+
+    <div id="produk" class="tab-content hidden">
+      <h3>Data Produk</h3>
+      <input type="text" id="namaProduk" placeholder="Nama Produk"/>
+      <input type="number" id="stokProduk" placeholder="Stok"/>
+      <input type="number" id="hargaProduk" placeholder="Harga (Rp)"/>
+      <button onclick="tambahProduk()">Tambah Produk</button>
+      <div id="daftarProduk"></div>
+    </div>
+
+    <div id="nota" class="tab-content hidden">
+      <h3>Buat Nota Penjualan</h3>
+      <select id="produkNota"></select>
+      <input type="number" id="jumlahNota" placeholder="Jumlah"/>
+      <button onclick="buatNota()">Buat Nota</button>
+      <div id="hasilNota"></div>
+    </div>
+
+    <div id="laporan" class="tab-content hidden">
+      <h3>Laporan</h3>
+      <button onclick="eksporPDF()">📄 Ekspor PDF</button>
+      <button onclick="kirimWA()">📲 Kirim ke WhatsApp</button>
+      <div id="laporanIsi"></div>
+    </div>
+
+    <div id="pengaturan" class="tab-content hidden">
+      <h3>Ubah Password</h3>
+      <input type="password" id="passwordLama" placeholder="Password Lama"/>
+      <input type="password" id="passwordBaru" placeholder="Password Baru"/>
+      <button onclick="ubahPassword()">Ubah Password</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <script src="export.js"></script>
+</body>
+</html>
